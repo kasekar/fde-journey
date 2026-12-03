@@ -212,3 +212,21 @@ add: `encoding="utf-8"`. Optional: `writerows` can replace the `writerow` loop. 
 
 **A:** `encoding="utf-8"` is added correctly, and `repos.csv` still has 1 header and 8 repo rows. The CSV stage is done.
 Next: choose SQLite column types and a unique key so reruns don't create duplicates.
+
+## 2026-12-03
+**Q:** Check my github_repos.py work (try/except + SQLite stage).
+
+**A:** try/except/else and the named-placeholder INSERT are correct, but `repos.db` has 0 rows: inserts sit in an open
+transaction until `commit()`, and the connection is never closed. Still open: reruns will duplicate rows (no unique key).
+
+## 2026-12-03
+**Q:** Check now (after adding commit/close).
+
+**A:** Works: `repos.db` now has 8 rows. `con.commit()` is indented inside the loop, so it saves once per row instead
+of once at the end. Still open: no unique key, so a rerun gives 16 rows. Changing `CREATE TABLE IF NOT EXISTS` won't alter the existing table; delete `repos.db` first.
+
+## 2026-12-03
+**Q:** How do I commit and push?
+
+**A:** `git status` → `git add <files>` (stage) → `git commit -m "message"` (save locally) → `git push` (send to GitHub).
+This branch already tracks origin, so a plain `git push` works. Don't commit generated files like `repos.db`; add them to `.gitignore`.
