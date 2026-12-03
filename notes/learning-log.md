@@ -230,3 +230,27 @@ of once at the end. Still open: no unique key, so a rerun gives 16 rows. Changin
 
 **A:** `git status` → `git add <files>` (stage) → `git commit -m "message"` (save locally) → `git push` (send to GitHub).
 This branch already tracks origin, so a plain `git push` works. Don't commit generated files like `repos.db`; add them to `.gitignore`.
+
+## 2026-12-03
+**Q:** Commit and push everything.
+
+**A:** Committed all 7 changed/new files as `a8ae763` on `python-basics-and-github-repos` and pushed to origin.
+`repos.db` went in too; to stop tracking it: `git rm --cached` + add `*.db` to `.gitignore`.
+
+## 2026-12-03
+**Q:** Add repos.db to .gitignore.
+
+**A:** Added `*.db` to `.gitignore` and ran `git rm --cached` on `repos.db`. `.gitignore` only affects untracked files,
+so an already-committed file must be untracked too. The local file stays; the removal reaches GitHub on the next commit + push.
+
+## 2026-12-03
+**Q:** Also ignore .csv.
+
+**A:** Added `*.csv` to `.gitignore` and ran `git rm --cached` on `repos.csv` (local file kept). Note `*.csv` ignores every
+CSV in the repo; use `repos.csv` instead to ignore only that one.
+
+## 2026-12-03
+**Q:** Push (the .gitignore changes).
+
+**A:** Committed `.gitignore`, the untracking of `repos.db`/`repos.csv`, and the log, then pushed. The generated data
+files are now gone from GitHub but remain on disk and stay ignored.
